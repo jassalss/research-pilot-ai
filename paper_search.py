@@ -24,3 +24,23 @@ def search_papers(query: str, max_results: int = 5):
         })
 
     return papers
+
+def search_multiple_queries(
+    queries: list[str],
+    max_results: int = 5
+) -> list[dict]:
+
+    unique_papers = {}
+
+    for query in queries:
+
+        papers = search_papers(query, max_results)
+
+        for paper in papers:
+
+            paper_id = paper["url"]
+
+            if paper_id not in unique_papers:
+                unique_papers[paper_id] = paper
+
+    return list(unique_papers.values())

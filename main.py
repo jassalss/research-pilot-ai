@@ -41,7 +41,7 @@ def get_papers(
     }
 class ResearchRequest(BaseModel):
     query: str = Field(min_length=3, max_length=500)
-    max_results: int = Field(default=3, ge=1, le=10)
+    max_results: int = Field(default=5, ge=1, le=10)
 
 @app.post("/research")
 def research(request: ResearchRequest):
